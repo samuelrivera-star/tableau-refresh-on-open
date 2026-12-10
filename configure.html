@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurar Refresh on Open</title>
+  <script src="./lib/tableau.extensions.1.latest.min.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./configure.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .subtitle {
+      margin: 0 0 16px 0;
+      color: #64748b;
+      font-size: 12px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label.block-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      margin-top: 2px;
+    }
+    .hint {
+      display: block;
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+    input[type="number"] {
+      width: 110px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .ds-list {
+      max-height: 130px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+    }
+    .ds-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+    }
+    .ds-meta {
+      color: #64748b;
+      font-size: 11px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+    }
+    button.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    button.secondary {
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    #msg {
+      font-size: 12px;
+      color: #16a34a;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Refresh on Open</h1>
+  <p class="subtitle">Ejecuta una única actualización de datos al iniciar el libro/dashboard.</p>
+
+  <div class="field">
+    <label class="checkbox-row">
+      <input type="checkbox" id="onlyOncePerSession" />
+      <span>
+        <strong>Solo una vez por sesión</strong>
+        <span class="hint">Si cambias de pestaña y regresas en la misma sesión, no volverá a refrescar.</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="field">
+    <label class="block-label" for="delaySeconds">Espera inicial (segundos)</label>
+    <input type="number" id="delaySeconds" min="0" max="120" step="1" value="0" />
+    <span class="hint">0 = actualiza inmediatamente al abrir. Útil (ej. 2s) si quieres esperar a que cargue la vista.</span>
+  </div>
+
+  <div class="field">
+    <label class="checkbox-row">
+      <input type="checkbox" id="compactMode" />
+      <span>
+        <strong>Modo discreto (solo punto de estado)</strong>
+        <span class="hint">Oculta el texto y los botones para ocupar el mínimo espacio en el dashboard.</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="field">
+    <label class="block-label">Fuentes de datos a actualizar</label>
+    <div id="dsList" class="ds-list">Cargando fuentes de datos...</div>
+    <span class="hint">Si todas están marcadas, cualquier fuente nueva también se incluirá automáticamente.</span>
+  </div>
+
+  <div id="msg"></div>
+
+  <div class="footer">
+    <button type="button" id="resetSessionBtn" class="secondary">Reiniciar marca de sesión</button>
+    <div class="btn-group">
+      <button type="button" id="cancelBtn">Cancelar</button>
+      <button type="button" id="saveBtn" class="primary">Guardar</button>
+    </div>
+  </div>
+</body>
+</html>

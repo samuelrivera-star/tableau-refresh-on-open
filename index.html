@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refresh on Open</title>
+  <script src="./lib/tableau.extensions.1.latest.min.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./app.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --busy: #2563eb;
+      --warn: #d97706;
+      --err: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 4px;
+    }
+
+    .widget {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.2;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--muted);
+    }
+
+    .widget[data-state="done"] .dot { background: var(--ok); }
+    .widget[data-state="refreshing"] .dot,
+    .widget[data-state="loading"] .dot {
+      background: var(--busy);
+      animation: pulse 1s infinite ease-in-out;
+    }
+    .widget[data-state="waiting"] .dot { background: var(--warn); }
+    .widget[data-state="error"] .dot { background: var(--err); }
+
+    .status-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+
+    .actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .widget.is-compact {
+      padding: 4px;
+      gap: 0;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .widget.is-compact .status-text,
+    .widget.is-compact .actions {
+      display: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body>
+  <div id="widget" class="widget" data-state="loading" title="Inicializando...">
+    <span id="statusDot" class="dot" aria-hidden="true"></span>
+    <span id="statusText" class="status-text">Iniciando...</span>
+    <span class="actions">
+      <button id="refreshBtn" class="icon-btn" type="button" title="Actualizar manualmente ahora" aria-label="Actualizar manualmente ahora">&#x21bb;</button>
+      <button id="configBtn" class="icon-btn" type="button" title="Configurar" aria-label="Configurar">&#x2699;</button>
+    </span>
+  </div>
+</body>
+</html>
